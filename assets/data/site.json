@@ -1,0 +1,197 @@
+{
+ "live": false,
+ "settings": {
+  "session": "2026–27",
+  "ug_open": "1",
+  "pg_open": "1",
+  "urgent_text": "जिन अभ्यर्थियों ने आवेदन में “Result awaiting” भरा है, वे लॉगिन कर अपना इण्टरमीडिएट का रिजल्ट यथाशीघ्र अपलोड करें।",
+  "urgent_link": "https://app.mathurapgcollege.com/?action=login",
+  "phone": "(05491) 226141",
+  "office_open": "10:30",
+  "office_close": "13:30",
+  "office_today": ""
+ },
+ "notices": [
+  {
+   "id": 6,
+   "title": "बी०ए० प्रथम सेमेस्टर: प्रवेश सम्बन्धी आवश्यक सूचना",
+   "body": "बी०ए० प्रथम सेमेस्टर में प्रवेश के इच्छुक समस्त छात्र/छात्रा जिन्होंने वेबसाइट पर सफलतापूर्वक प्रवेश आवेदन पूर्ण कर लिया है, उन्हें सूचित किया जाता है कि दिनांक 06.07.2026 को प्रथम सेमेस्टर में प्रवेश हेतु मेरिट सूची चस्पा कर दी जायेगी।\n\nमेरिट सूची में क्रमांक के अनुसार निर्धारित तिथि 07.07.2026 को इच्छुक छात्र/छात्रा अपने समस्त प्रमाण पत्रों की मूल कॉपी सहित दो प्रति छाया प्रति के साथ स्वयं उपस्थित होकर अपना प्रवेश पूर्ण कर लें। बिना मूल प्रमाण पत्र के प्रवेश प्रक्रिया सम्भव नहीं है।",
+   "category": "admission",
+   "date": "2026-07-03",
+   "last_date": "",
+   "file": "assets/docs/notice-merit-list-2026.jpg",
+   "link": "",
+   "pinned": true,
+   "posted_at": 0
+  },
+  {
+   "id": 5,
+   "title": "बी०ए० प्रथम सेमेस्टर: फीस विवरण",
+   "body": "बिना प्रायोगिक: छात्र ₹2316, छात्रा ₹2184\nएक प्रायोगिक: छात्र ₹2556, छात्रा ₹2424\nदो प्रायोगिक: छात्र ₹2796, छात्रा ₹2664",
+   "category": "fees",
+   "date": "2026-07-03",
+   "last_date": "",
+   "file": "assets/docs/notice-ba-sem1-fees.jpg",
+   "link": "",
+   "pinned": false,
+   "posted_at": 0
+  },
+  {
+   "id": 4,
+   "title": "घोषणा पत्र (प्रवेश के समय जमा करें)",
+   "body": "बी०ए० प्रथम सेमेस्टर में प्रवेश के समय यह घोषणा पत्र भरकर जमा करना है। PDF डाउनलोड कर प्रिंट कर लें।",
+   "category": "admission",
+   "date": "2026-07-01",
+   "last_date": "",
+   "file": "assets/docs/ghoshna-patra.pdf",
+   "link": "",
+   "pinned": false,
+   "posted_at": 0
+  },
+  {
+   "id": 3,
+   "title": "पंजीकरण में माता-पिता का मोबाइल नं० एवं अपना WhatsApp नं० अवश्य भरें",
+   "body": "महाविद्यालय के नव प्रवेशित सत्र 2026–27 के छात्र/छात्राओं को सूचित किया जाता है कि महाविद्यालय/विश्वविद्यालय पोर्टल पर रजिस्ट्रेशन करते समय माता-पिता के मोबाइल नं० के साथ अपना WhatsApp नं० अवश्य अंकित करें, जिससे आपको महाविद्यालय की अद्यतन सूचना प्राप्त हो सके।",
+   "category": "general",
+   "date": "2026-04-23",
+   "last_date": "",
+   "file": "assets/docs/notice-whatsapp-number-2026.jpg",
+   "link": "",
+   "pinned": false,
+   "posted_at": 0
+  },
+  {
+   "id": 2,
+   "title": "Holiday calendar 2026",
+   "body": "The university’s list of public and college holidays for 2026.",
+   "category": "holiday",
+   "date": "2026-04-22",
+   "last_date": "",
+   "file": "assets/docs/holiday-calendar-2026.pdf",
+   "link": "",
+   "pinned": false,
+   "posted_at": 0
+  },
+  {
+   "id": 1,
+   "title": "Academic calendar 2025–26",
+   "body": "Term dates and exam periods for the odd and even semesters.",
+   "category": "academic",
+   "date": "2026-04-22",
+   "last_date": "",
+   "file": "assets/docs/academic-calendar-2025-26.pdf",
+   "link": "",
+   "pinned": false,
+   "posted_at": 0
+  }
+ ],
+ "photos": [
+  {
+   "file": "assets/photos/main-building.webp",
+   "caption": "The main building and playground"
+  },
+  {
+   "file": "assets/photos/nss-rally.webp",
+   "caption": "National Service Scheme volunteers beside the main building, October 2021"
+  },
+  {
+   "file": "assets/photos/students-group.webp",
+   "caption": "Students and teachers together"
+  },
+  {
+   "file": "assets/photos/nss-camp-session.webp",
+   "caption": "A session at the NSS special camp"
+  },
+  {
+   "file": "assets/photos/tablet-distribution.webp",
+   "caption": "Tablet and smartphone distribution, session 2021–22"
+  },
+  {
+   "file": "assets/photos/camp-award.webp",
+   "caption": "A student receives an award at the NSS camp"
+  },
+  {
+   "file": "assets/photos/nss-camp-hall.webp",
+   "caption": "NSS special camp programme"
+  },
+  {
+   "file": "assets/photos/admin-block.webp",
+   "caption": "The administrative block (प्रशासनिक भवन)"
+  },
+  {
+   "file": "assets/photos/nss-one-day-camp.webp",
+   "caption": "NSS one-day camp"
+  },
+  {
+   "file": "assets/photos/school-visit.webp",
+   "caption": "Staff visit to the composite school, Rasra"
+  }
+ ],
+ "documents": [
+  {
+   "section": "vision",
+   "title": "Vision, mission and values",
+   "url": "assets/docs/vision-mission-values.pdf"
+  },
+  {
+   "section": "programmes",
+   "title": "Official list of programmes",
+   "url": "assets/docs/programmes-offered.pdf"
+  },
+  {
+   "section": "admission",
+   "title": "Declaration form for B.A. admission (घोषणा पत्र)",
+   "url": "assets/docs/ghoshna-patra.pdf"
+  },
+  {
+   "section": "faculty",
+   "title": "Faculty details",
+   "url": "assets/docs/faculty-details.pdf"
+  },
+  {
+   "section": "calendars",
+   "title": "Academic calendar 2025–26",
+   "url": "assets/docs/academic-calendar-2025-26.pdf"
+  },
+  {
+   "section": "calendars",
+   "title": "Holiday calendar 2026",
+   "url": "assets/docs/holiday-calendar-2026.pdf"
+  },
+  {
+   "section": "syllabus",
+   "title": "Syllabus for all subjects, 43 MB",
+   "url": "https://mathurapgcollege.com/doc/Syllabus.pdf"
+  },
+  {
+   "section": "best-practices",
+   "title": "Full report with photos",
+   "url": "assets/docs/best-practices.pdf"
+  },
+  {
+   "section": "admit-cards",
+   "title": "B.A. 2nd semester",
+   "url": "https://mathurapgcollege.com/admit_card/2026/B.A%202ND.pdf"
+  },
+  {
+   "section": "admit-cards",
+   "title": "B.A. 4th semester",
+   "url": "https://mathurapgcollege.com/admit_card/2026/B.A%204th%20sem.pdf"
+  },
+  {
+   "section": "admit-cards",
+   "title": "B.A. 6th semester",
+   "url": "https://mathurapgcollege.com/admit_card/2026/B.A.%206TH%20SEM.pdf"
+  },
+  {
+   "section": "admit-cards",
+   "title": "M.A. Sociology 2nd semester",
+   "url": "https://mathurapgcollege.com/admit_card/2026/m.a%202nd.pdf"
+  },
+  {
+   "section": "admit-cards",
+   "title": "M.A. Sociology 4th semester",
+   "url": "https://mathurapgcollege.com/admit_card/2026/m.a%204th.pdf"
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+/**
+ * Layout: what is on every page. Urgent line, header with menu, page heading, footer.
+ */
+
+/* Urgent line */
+.urgent {
+  width: calc(100% - 2 * var(--edge));
+  margin: 10px auto 0;
+  border-radius: 16px;
+  background: var(--vermilion);
+  color: #fff;
+  font-weight: 500;
+}
+.urgent a,
+.urgent span {
+  display: block;
+  padding: 0.5rem 0;
+  color: #fff;
+  line-height: 1.5;
+}
+
+/* Header: a rounded bar that stays in view */
+.top {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  width: calc(100% - 2 * var(--edge));
+  margin: 10px auto;
+}
+.top-in {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 74px;
+  padding: 0.4rem 0.8rem 0.4rem 1rem;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.93);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 2px 10px rgb(60 20 34 / 0.08);
+  transition: box-shadow 0.3s;
+}
+.scrolled .top-in {
+  box-shadow: 0 10px 30px rgb(60 20 34 / 0.18);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+}
+.brand img {
+  width: 54px;
+  height: 54px;
+}
+.brand b {
+  display: block;
+  white-space: nowrap;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.brand small {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* Main menu */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+.nav a:not(.btn),
+.nav-item > button {
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  border-radius: var(--r-sm);
+  transition: background-color 0.2s;
+}
+.nav-item > button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+.nav-item > button::after {
+  content: '';
+  width: 0.42em;
+  height: 0.42em;
+  margin-top: -0.2em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition:
+    transform 0.25s,
+    margin 0.25s;
+}
+.nav-item.open > button::after {
+  margin-top: 0.2em;
+  transform: rotate(225deg);
+}
+.nav a:not(.btn):hover,
+.nav-item > button:hover,
+.nav-item.open > button {
+  background: var(--blue-tint);
+}
+.nav [aria-current] {
+  background: var(--ochre) !important;
+  font-weight: 600 !important;
+}
+
+/* Drop-downs of the menu */
+.nav-item {
+  position: relative;
+}
+.nav-item.wide {
+  position: static;
+}
+.drop {
+  position: absolute;
+  top: 100%;
+  left: -10px;
+  z-index: 1;
+  padding-top: 23px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  transform-origin: 30% 0;
+  transition:
+    opacity 0.18s,
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.18s;
+}
+.nav-item.open > .drop,
+html:not(.js) .nav-item:hover > .drop,
+html:not(.js) .nav-item:focus-within > .drop {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.nav-item:nth-last-of-type(-n + 2) > .drop {
+  left: auto;
+  right: -10px;
+  transform-origin: 70% 0;
+}
+/* Corner of the panel = corner of a row + the space around it, so the curves run side by side */
+.drop-in {
+  min-width: 230px;
+  padding: 10px;
+  border: 1px solid #ebe4e6;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgb(60 20 34 / 0.06),
+    0 24px 48px -12px rgb(60 20 34 / 0.32);
+}
+.drop ul {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+.drop a:not(.btn) {
+  position: relative;
+  display: block;
+  padding: 0.42rem 2.1rem 0.42rem 0.9rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+.drop a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 0.4em;
+  height: 0.4em;
+  border: solid var(--maroon);
+  border-width: 2px 2px 0 0;
+  opacity: 0;
+  transform: translate(-7px, -50%) rotate(45deg);
+  transition:
+    opacity 0.16s,
+    transform 0.2s;
+}
+.drop a:not(.btn):hover,
+.drop a:not(.btn):focus-visible {
+  background: #fdf0cd;
+  color: var(--maroon);
+}
+.drop a:not(.btn):hover::after,
+.drop a:not(.btn):focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%) rotate(45deg);
+}
+.drop p {
+  padding: 0.35rem 0.9rem 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--maroon);
+}
+.wide > .drop {
+  right: 0.8rem;
+  left: auto;
+  padding-top: 8px;
+  transform-origin: 60% 0;
+}
+.wide .drop-in {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  padding: 14px 10px;
+}
+.wide .drop-in > div {
+  padding: 0 8px;
+}
+.wide .drop-in > div + div {
+  border-left: 1px solid #ebe4e6;
+}
+
+/* Student login button, and the Menu button on phones */
+.nav .btn {
+  margin-left: 0.4rem;
+  min-height: 46px;
+  border-radius: 16px;
+  white-space: nowrap;
+}
+.menu-btn {
+  display: none;
+  min-height: 46px;
+  padding: 0.3rem 1.1rem;
+  border: 0;
+  border-radius: 16px;
+  background: var(--maroon);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Inner page header */
+.page-top {
+  width: calc(100% - 2 * var(--edge));
+  margin: 0 auto var(--edge);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  border-radius: var(--r-lg);
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgb(58 10 18 / 0.94), rgb(58 10 18 / 0.78) 45%, rgb(120 50 10 / 0.22)),
+    url('../photos/hero-building.webp') 60% 82% / cover var(--maroon-deep);
+}
+.page-top .sign {
+  font-size: clamp(1.3rem, 1rem + 1.2vw, 1.8rem);
+  margin-left: 5px;
+}
+.page-top h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem);
+  margin-top: 0.8rem;
+  letter-spacing: -0.015em;
+}
+.page-top p {
+  max-width: 42rem;
+  margin-top: 0.5rem;
+  font-size: 1.15rem;
+}
+
+/* Links to the parts of a page */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.25rem var(--edge);
+}
+.jump a {
+  padding: 0.4rem 1rem;
+  border-radius: var(--r-sm);
+  background: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.jump a:hover {
+  background: var(--ochre);
+}
+
+/* Footer */
+.foot {
+  width: calc(100% - 2 * var(--edge));
+  margin: var(--edge) auto;
+  border-radius: var(--r-lg);
+  background: var(--maroon-deep);
+  color: #f3e3dc;
+  padding: 3.5rem 0 1.5rem;
+}
+.foot .wrap {
+  width: min(100% - 2.5rem, var(--wrap));
+}
+.foot a {
+  color: #fff;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+}
+.foot-in {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+  gap: 2.5rem;
+}
+.foot h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.8rem;
+  color: #fff;
+}
+.foot ul {
+  list-style: none;
+}
+.foot li {
+  padding: 0.22rem 0;
+}
+.foot address {
+  font-style: normal;
+  margin-top: 0.9rem;
+}
+.foot .name {
+  font: 700 1.6rem/1.4 var(--body);
+  color: var(--ochre);
+}
+.foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  font-size: 0.98rem;
+}

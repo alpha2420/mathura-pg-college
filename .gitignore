@@ -3,3 +3,9 @@
 .env
 .env.local
 node_modules/
+
+# Notice board backend: private data and uploaded files stay on the server
+data/*
+!data/.htaccess
+uploads/*
+!uploads/.htaccess
