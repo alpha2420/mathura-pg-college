@@ -108,36 +108,46 @@
   margin: 0.8rem 0 1.75rem;
   font-size: 1.17rem;
 }
+
+/* Newest notice: the same dark glass as the line with admissions below it */
 .hero-latest {
   display: grid;
-  gap: 0.3rem;
+  gap: 0.45rem;
   width: 100%;
-  padding: 1.1rem 1.25rem;
-  border: 0;
+  padding: 1.2rem 1.4rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
   border-radius: var(--r);
-  background: #fff;
-  color: var(--ink);
+  background: rgb(48 8 16 / 0.74);
+  backdrop-filter: blur(12px);
+  color: #fff;
   text-align: left;
-  box-shadow: 0 18px 40px rgb(20 0 6 / 0.35);
-  transition: transform 0.25s;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s;
 }
 .hero-latest:hover {
-  transform: translateY(-4px);
+  border-color: var(--ochre);
+  background: rgb(48 8 16 / 0.88);
 }
 .hero-latest small {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
+  color: #f4dcd3;
+  font-size: 1rem;
 }
 .hero-latest b {
-  font-size: 1.13rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.55;
+  text-wrap: balance;
 }
 .hero-latest span {
-  color: var(--maroon);
+  color: var(--ochre);
   font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.hero-latest:hover span {
+  text-decoration-thickness: 2px;
 }
 
 /* Line with admissions and office hours */
