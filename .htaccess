@@ -1,0 +1,25 @@
+# Mathura P.G. College website
+# router.php does the same work on your own computer. Change both together.
+
+DirectoryIndex index.html index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Private files and folders
+  RewriteRule ^(data|inc|partials|tools)(/|$) - [F,NC]
+  RewriteRule ^(router\.php|README\.md)$ - [F,NC]
+  RewriteRule (^|/)\.(?!well-known) - [F]
+
+  # Addresses of the previous website
+  RewriteRule ^index\.php$ / [R=301,L]
+  RewriteRule ^(about|admit26|contact|tandc)\.php$ /$1.html [R=301,L]
+  RewriteRule ^(courseDetails|criteria|fees)\.php$ /academics.html [R=301,L]
+  RewriteRule ^elearning\.php$ /student-corner.html [R=301,L]
+  RewriteRule ^gallery_new\.php$ /others.html [R=301,L]
+
+  # Pages: page.php adds what the office has changed
+  RewriteRule ^$ page.php?p=index [L]
+  RewriteRule ^([a-z0-9-]+)\.html$ page.php?p=$1 [L,QSA]
+</IfModule>

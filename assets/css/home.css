@@ -1,0 +1,203 @@
+/**
+ * Homepage: the large photo at the top.
+ */
+
+/* Hero: the college itself, behind everything */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: calc(100% - 2 * var(--edge));
+  min-height: clamp(540px, calc(100svh - 160px), 680px);
+  margin: 0 auto;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--maroon-deep);
+  color: #fff;
+}
+.hero-bg,
+.hero-bg::before,
+.hero-bg::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-bg {
+  background: var(--maroon-deep);
+}
+.hero-bg::before {
+  content: '';
+  z-index: 1;
+  mix-blend-mode: multiply;
+  background: linear-gradient(180deg, #eea258 0%, #f9d29a 38%, #fff 75%);
+}
+.hero-bg::after {
+  content: '';
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(58 10 18 / 0.93) 0%,
+      rgb(58 10 18 / 0.8) 38%,
+      rgb(58 10 18 / 0.3) 72%,
+      rgb(58 10 18 / 0.12) 100%
+    ),
+    linear-gradient(0deg, rgb(58 10 18 / 0.75), transparent 42%);
+}
+.hero-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 100%;
+  opacity: 0;
+  transform: scale(1.09);
+  transition:
+    opacity 1.6s ease,
+    transform 9s ease-out;
+}
+.hero-bg img.on {
+  opacity: 1;
+  transform: none;
+}
+/* Raised so the name painted on the gate reads above the title, not behind it */
+.hero-bg .hero-gate {
+  --fade:
+    linear-gradient(90deg, transparent 30%, #000 56%), linear-gradient(0deg, transparent, #000 32%);
+  top: -22%;
+  object-position: 0 31%;
+  -webkit-mask-image: var(--fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade);
+  mask-composite: intersect;
+}
+
+/* Text, buttons and the newest notice */
+.hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  grid-template-rows: minmax(2.5rem, 1fr) auto minmax(2rem, 1fr) auto;
+  column-gap: 3rem;
+  align-items: end;
+  width: min(100% - 3rem, var(--wrap));
+  margin: 0 auto;
+  padding-bottom: 1.5rem;
+}
+.hero-text,
+.hero-latest {
+  grid-row: 2;
+}
+.hero h1 {
+  font-weight: 400;
+}
+.hero h1 .name {
+  display: block;
+  font: 700 clamp(2.6rem, 1rem + 5.2vw, 5.6rem)/1.08 var(--body);
+  letter-spacing: -0.02em;
+  color: var(--ochre);
+}
+.hero h1 .place {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.8rem);
+  font-weight: 700;
+}
+.hero-text > p {
+  max-width: 35em;
+  margin: 0.8rem 0 1.75rem;
+  font-size: 1.17rem;
+}
+.hero-latest {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 1.1rem 1.25rem;
+  border: 0;
+  border-radius: var(--r);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 18px 40px rgb(20 0 6 / 0.35);
+  transition: transform 0.25s;
+}
+.hero-latest:hover {
+  transform: translateY(-4px);
+}
+.hero-latest small {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.hero-latest b {
+  font-size: 1.13rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.hero-latest span {
+  color: var(--maroon);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Line with admissions and office hours */
+.hero .today {
+  grid-row: 4;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.95rem 1.4rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--r);
+  background: rgb(48 8 16 / 0.62);
+  backdrop-filter: blur(12px);
+}
+.hero .today dt {
+  color: #f4dcd3;
+}
+.hero .is-open::before {
+  background: #5fd394;
+}
+.hero .is-shut::before {
+  box-shadow: inset 0 0 0 2px #ffb3a8;
+}
+
+/* Pause button */
+.hero-pause {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  min-height: 40px;
+  padding: 0.1rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: var(--r-sm);
+  background: rgb(48 8 16 / 0.6);
+  color: #fff;
+  font-size: 0.95rem;
+}
+.hero-pause:hover {
+  background: var(--maroon-deep);
+}
+.hero :focus-visible,
+.page-top :focus-visible {
+  outline-color: var(--ochre);
+}
+
+/* Text comes up once, when the page opens */
+.hero h1,
+.hero-text > p,
+.hero .btn-row,
+.hero .today {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-text > p {
+  animation-delay: 0.12s;
+}
+.hero .btn-row {
+  animation-delay: 0.22s;
+}
+.hero .today {
+  animation-delay: 0.34s;
+}
+.hero-latest:not([hidden]) {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}

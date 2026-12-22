@@ -1,0 +1,250 @@
+/**
+ * Base: colours, fonts, plain elements, buttons, signboard.
+ *
+ * The colours come from the college itself: ochre walls, maroon beams,
+ * white signboards with a blue frame and vermilion lettering.
+ */
+
+:root {
+  --ochre: #f6cb61;
+  --ochre-deep: #e3ad33;
+  --maroon: #7b1e22;
+  --maroon-deep: #5d1418;
+  --vermilion: #bf2318;
+  --blue: #2b6ca3;
+  --blue-tint: #edf3f8;
+  --board: #1d4c3c;
+  --board-deep: #163b2f;
+  --ink: #221c35;
+  --ink-soft: #565068;
+  --line: #d9d7e0;
+  --paper: #fff;
+
+  --body: 'Mukta', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+  --sign: 'Yatra One', 'Mukta', 'Noto Sans Devanagari', serif;
+
+  --wrap: 1200px;
+  --edge: 14px; /* space around the page */
+  --r-lg: 28px; /* rounded corners: large, normal, small */
+  --r: 18px;
+  --r-sm: 12px;
+
+  --lift: 0 14px 34px rgb(60 20 34 / 0.13);
+}
+
+/* Plain elements */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.65 var(--body);
+  color: var(--ink);
+  background: var(--blue-tint);
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+}
+ul[class],
+ol[class] {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.7rem, 1.2rem + 1.7vw, 2.4rem);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.25rem;
+}
+a {
+  color: var(--maroon);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+[lang='hi'] {
+  line-height: 1.7;
+}
+
+/* Page width, hidden text */
+.wrap {
+  width: min(100% - 2.5rem, var(--wrap));
+  margin-inline: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  padding: 0.7rem 1rem;
+}
+.skip:focus {
+  left: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.3;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgb(60 20 34 / 0.2);
+}
+.btn:active {
+  transform: none;
+  box-shadow: none;
+}
+.btn-gold {
+  background: var(--ochre);
+  color: var(--maroon-deep);
+}
+.btn-gold:hover {
+  background: #ffdb80;
+}
+.btn-glass {
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(40 8 16 / 0.35);
+  color: #fff;
+}
+.btn-glass:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--maroon-deep);
+}
+.btn-main {
+  background: var(--maroon);
+  color: #fff;
+}
+.btn-main:hover {
+  background: var(--maroon-deep);
+}
+.btn-line {
+  border-color: currentColor;
+  color: var(--maroon);
+  background: transparent;
+}
+.btn-line:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Painted signboard */
+.sign {
+  display: inline-block;
+  max-width: 100%;
+  background: #fff;
+  border: 4px solid var(--blue);
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 5px #fff;
+  padding: 0.35em 0.7em 0.25em;
+  font-family: var(--sign);
+  font-weight: 400;
+  color: var(--vermilion);
+  line-height: 1.4;
+  margin: 5px;
+}
+
+/* Entrance: used by the hero, dialogs and sections */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+dialog[open] {
+  animation: rise 0.35s ease both;
+}
+
+/* Sections settle into place once, as they come into view */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}

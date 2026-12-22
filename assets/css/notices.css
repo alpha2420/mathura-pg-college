@@ -1,0 +1,363 @@
+/**
+ * Notices: the board, the papers on it, and one notice opened.
+ */
+
+/* Notice board */
+.board-sec {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+
+/* Admissions and office hours above the board */
+.today {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.25rem;
+  padding: 0;
+  margin: 1.1rem 0 2.4rem;
+}
+.today div {
+  display: flex;
+  gap: 0.5rem;
+}
+.today dt {
+  color: var(--ink-soft);
+}
+.today dd {
+  font-weight: 600;
+}
+.is-open::before,
+.is-shut::before {
+  content: '';
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: #23804f;
+}
+.is-shut::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--vermilion);
+}
+
+/* The board */
+.board {
+  position: relative;
+  border: 14px solid var(--maroon);
+  border-radius: var(--r-lg);
+  background: var(--board);
+  padding: 3.4rem clamp(1rem, 2.6vw, 2.2rem) 1.4rem;
+  box-shadow:
+    inset 0 0 0 5px var(--board-deep),
+    var(--lift);
+}
+.board > .sign {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -58%);
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem);
+  white-space: nowrap;
+}
+
+/* Category buttons and search */
+.board-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+}
+.chip {
+  min-height: 40px;
+  padding: 0.2rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: #fff;
+  font-weight: 500;
+}
+.chip:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.chip[aria-pressed='true'] {
+  background: var(--ochre);
+  border-color: var(--ochre);
+  color: var(--ink);
+}
+.board :focus-visible {
+  outline-color: var(--ochre);
+}
+.board-tools input {
+  flex: 1 1 13rem;
+  min-width: 0;
+  max-width: 22rem;
+  min-height: 42px;
+  margin-left: auto;
+  padding: 0.3rem 0.9rem;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: #fff;
+}
+
+/* Papers: the first one can be large */
+.papers {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.7rem 1.4rem;
+  align-items: start;
+}
+.papers > li {
+  grid-column: span 4;
+}
+.papers.has-lead > li {
+  grid-column: span 6;
+}
+.papers.has-lead {
+  grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, 0.82fr));
+}
+.papers.has-lead > li {
+  grid-column: auto;
+}
+.papers.has-lead > li:first-child {
+  grid-row: span 3;
+}
+.paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  padding: 1.6rem 1.15rem 1rem;
+  border-radius: var(--r-sm);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.22);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.papers > li:nth-child(n) .paper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 22px rgb(0 0 0 / 0.32);
+}
+.papers > li:nth-child(3n + 2) .paper {
+  transform: rotate(-0.7deg);
+}
+.papers > li:nth-child(3n) .paper {
+  transform: rotate(0.6deg);
+}
+
+/* Pin, with a colour for each category */
+.paper::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--pin, var(--vermilion)) 18%);
+  box-shadow: 1px 3px 2px rgb(0 0 0 / 0.35);
+}
+.paper[data-cat='exam'] {
+  --pin: var(--blue);
+}
+.paper[data-cat='fees'] {
+  --pin: #23804f;
+}
+.paper[data-cat='holiday'] {
+  --pin: #d98c0b;
+}
+.paper[data-cat='academic'] {
+  --pin: #6b4fa0;
+}
+.paper[data-cat='event'] {
+  --pin: #c2407a;
+}
+.paper[data-cat='general'] {
+  --pin: #6a6a72;
+}
+
+/* Text on a paper */
+.paper-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.paper h3 {
+  margin: 0.3rem 0 0.6rem;
+  font-size: 1.14rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.paper h3 button {
+  all: unset;
+  cursor: pointer;
+}
+.paper h3 button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.paper:hover h3 button {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.paper:has(h3 button:focus-visible) {
+  outline: 3px solid var(--ochre);
+  outline-offset: 3px;
+}
+.paper-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  margin-top: auto;
+  font-size: 0.95rem;
+}
+.paper-foot b {
+  font-weight: 600;
+  color: var(--maroon);
+}
+.due {
+  color: var(--vermilion);
+  font-weight: 600;
+}
+.due.past {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.new {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 2px solid var(--vermilion);
+  color: var(--vermilion);
+  font: 400 1rem/1.5 var(--sign);
+  transform: rotate(-4deg);
+}
+
+/* Logo and college name at the top of a large paper */
+.letterhead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 2px solid var(--ink);
+}
+.letterhead img {
+  width: 54px;
+  height: 54px;
+}
+.letterhead strong {
+  display: block;
+  font: 700 clamp(1.1rem, 0.9rem + 0.7vw, 1.45rem)/1.4 var(--body);
+  color: var(--maroon);
+}
+.letterhead span {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.paper-lead {
+  padding: 2.1rem clamp(1.1rem, 2vw, 1.7rem) 1.3rem;
+}
+.paper-lead h3 {
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
+}
+.paper-lead .paper-body {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 9;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.paper-body {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* A notice that has just arrived */
+.pin-in {
+  animation: pin-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) rotate(4deg);
+  }
+}
+
+/* Line under the board */
+.board-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 1.7rem;
+  color: #d9e6df;
+  font-size: 0.98rem;
+}
+.board-foot a {
+  color: #fff;
+  font-weight: 600;
+}
+.board-empty {
+  padding: 2rem 0;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+/* One notice, opened */
+.sheet {
+  width: min(100% - 1.5rem, 760px);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: #fff;
+  color: var(--ink);
+  overflow: auto;
+}
+.sheet::backdrop {
+  background: rgb(22 40 33 / 0.82);
+}
+.sheet-in {
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+}
+.sheet h2 {
+  font-size: 1.6rem;
+  line-height: 1.4;
+  margin: 0.6rem 0 1rem;
+}
+.sheet .paper-body {
+  margin-bottom: 1.25rem;
+  font-size: 1.12rem;
+}
+.sheet figure img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.sheet-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.9rem clamp(1.2rem, 4vw, 2.5rem);
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+.sheet-bar .btn {
+  min-height: 44px;
+}
+.sheet-bar .close {
+  margin-left: auto;
+}
