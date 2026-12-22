@@ -190,8 +190,20 @@
   .hero .today {
     padding: 0.9rem 1.1rem;
   }
+  .brand {
+    min-width: 0;
+  }
+  .brand b {
+    white-space: normal;
+  }
   .brand small {
     display: none;
+  }
+  .table-scroll table {
+    font-size: 0.9rem;
+  }
+  .table-scroll :is(th, td):not(.num) {
+    padding-right: 0.5rem;
   }
   .brand img {
     width: 46px;
