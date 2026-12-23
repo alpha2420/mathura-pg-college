@@ -337,9 +337,40 @@ html:not(.js) .nav-item:focus-within > .drop {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
-  justify-content: space-between;
+  align-items: center;
   margin-top: 2.5rem;
   padding-top: 1.1rem;
   border-top: 1px solid rgb(255 255 255 / 0.25);
   font-size: 0.98rem;
+}
+
+/* Admin login, on the right */
+.foot .foot-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  margin-left: auto;
+  padding: 0.4rem 1.2rem 0.4rem 1rem;
+  border-radius: var(--r-sm);
+  background: var(--ochre);
+  color: var(--maroon-deep);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.foot .foot-admin:hover {
+  background: #ffdb80;
+}
+.foot-admin::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: url('../icons/lock.svg') center / contain no-repeat;
+  mask: url('../icons/lock.svg') center / contain no-repeat;
+}
+.foot :focus-visible {
+  outline-color: var(--ochre);
 }

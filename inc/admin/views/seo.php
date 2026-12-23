@@ -1,6 +1,6 @@
 <?php
 
-/** Meta titles and descriptions: all pages. With ?p=name, the form for that page. */
+/** Google titles and descriptions: all pages. With ?p=name, the form for that page. */
 
 require __DIR__ . '/live-warning.php';
 
@@ -9,7 +9,7 @@ if (chosen_page() !== '') {
     return;
 }
 ?>
-<div class="adm-head"><h1>Meta titles and descriptions</h1></div>
+<div class="adm-head"><h1>Google titles</h1></div>
 <p class="lead">This is the text people see when a page appears in Google, or when its link is shared on WhatsApp.</p>
 
 <ul class="rows">

@@ -7,16 +7,17 @@ meta titles, contact details and settings. Everything is stored in one SQLite fi
 
 | Path | What is in it |
 | --- | --- |
-| `*.html` | The public pages, one file each. Every section starts with a comment, such as `<!-- Notice board -->` |
+| `*.html` | The public pages, one file each. Every section starts with a comment, such as `<!-- Notice board -->`. The office area shows the page under these names |
 | `partials/` | Head, header with menu, and footer. Shared by all pages |
 | `assets/css/` | `base` colours and buttons, `layout` header and footer, `home` large photo, `notices`, `content`, `forms`, `responsive` small screens, `admin` office area |
 | `assets/js/` | `main.js` starts the public pages, `admin.js` the office area. One file for each part in `modules/` and `admin/` |
 | `assets/photos/`, `assets/docs/` | Photos and PDF files that belong to the website |
+| `assets/icons/` | Icons of the homepage tiles, the Admin login button and the office area |
 | `assets/data/site.json` | Notices, photos and documents that a new database starts with. Also shown where there is no PHP |
 | `admin/` | Address of the office area: `/admin/` |
 | `api/` | `site.php` sends notices and settings to the pages, `contact.php` receives the contact form |
 | `inc/` | Shared PHP code. `config.php` holds the lists of pages, categories and document sections |
-| `inc/admin/` | Office area: `routes.php` lists all screens and buttons, `views/` holds the screens, `actions/` what the buttons do |
+| `inc/admin/` | Office area: `routes.php` lists all screens and buttons, `page-sections.php` finds the sections of a page, `views/` holds the screens (`views/blocks/` what can stand in a section), `actions/` what the buttons do |
 | `tools/` | `sync-partials.php`, see below |
 | `data/`, `uploads/` | Database and uploaded files. They stay on the server and are not in Git |
 | `page.php` | Sends a public page with the changes of the office in it |
@@ -28,7 +29,7 @@ meta titles, contact details and settings. Everything is stored in one SQLite fi
 
 Website: http://127.0.0.1:8080/, office area: http://127.0.0.1:8080/admin/
 
-Do not leave out `router.php`. Without it, changes to page text and meta titles do not show.
+Do not leave out `router.php`. Without it, changes to page text and Google titles do not show.
 
 For the first account, open `/admin/`, copy the code from `data/setup-code.php`, and choose a username and password.
 
@@ -45,7 +46,10 @@ For the first account, open `/admin/`, copy the code from `data/setup-code.php`,
 The first word is the key. Do not rename it, because saved changes belong to it. The kinds are explained in
 `inc/page-parts.php`. Lists of documents sit between `<!--docs section|list-->` and `<!--/docs-->`.
 
-**A new page:** copy an existing `.html` file and add its name to `PAGES` in `inc/config.php`.
+**Sections in the office area** follow the page: a comment such as `<!-- Admit cards -->` starts a section, and everything below it
+that can be changed is listed there. Rename the comment to rename the section.
+
+**A new page:** copy an existing `.html` file and add its name to `PAGES` in `inc/config.php` and `PAGES_HINDI` in `inc/admin/routes.php`.
 
 **A new screen in the office area:** add it to `inc/admin/routes.php`, with a file in `views/` and its actions in `actions/`.
 

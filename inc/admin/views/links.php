@@ -1,9 +1,15 @@
 <?php /** Contact details and links. */ ?>
 <?php $settings = $form ?? settings() ?>
-<div class="adm-head"><h1>Contact details and links</h1></div>
+<div class="adm-head">
+  <h1>Contact details and links</h1>
+<?php if (chosen_place() !== ''): ?>
+  <a href="?view=<?= h(back_to('')) ?>"><?= back_name('') ?></a>
+<?php endif ?>
+</div>
 
-<form method="post" class="adm-box stack" data-warn>
+<form method="post" class="adm-box adm-form stack" data-warn>
   <?= csrf_field() ?>
+  <?= from_field(chosen_place()) ?>
 
   <h2>College</h2>
   <label>Email
@@ -12,7 +18,7 @@
   <label>Address
     <input name="address" type="text" value="<?= h($settings['address']) ?>">
   </label>
-  <p class="hint">Phone number and office hours are in <a href="?view=settings">Settings</a>.</p>
+  <p class="hint">Phone number and office hours are in <a href="?view=settings#office">Admission and office</a>.</p>
 
   <h2>Social media</h2>
   <p class="hint">Leave one empty to hide it.</p>

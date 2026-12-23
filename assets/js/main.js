@@ -14,19 +14,24 @@ import { setUpMenu } from './modules/menu.js';
 import { setUpEffects } from './modules/effects.js';
 import { setUpLetters } from './modules/letters.js';
 import { setUpContactForm } from './modules/contact-form.js';
+import { setUpAdminLink } from './modules/admin-link.js';
 
 const REFRESH_EVERY = 30 * 1000;
 const STATUS_EVERY = 10 * 1000;
 
-let shown = { notices: '', photos: '' };
+let shown = { notices: '', photos: '', card: '' };
 
-/** Shows new data. The board and the gallery are only drawn again when they have changed. */
+/** Shows new data. The board, the card and the gallery are only drawn again when they have changed. */
 function show(site) {
   state.site = site;
+  const { card_notice, card_label, card_button } = site.settings;
   const next = { notices: JSON.stringify(site.notices), photos: JSON.stringify(site.photos) };
+  next.card = JSON.stringify([next.notices, card_notice, card_label, card_button]);
 
   if (next.notices !== shown.notices) {
     drawBoards();
+  }
+  if (next.card !== shown.card) {
     drawLatestNotice();
   }
   if (next.photos !== shown.photos) {
@@ -77,6 +82,7 @@ setUpSearch();
 setUpNoticeLinks();
 setUpLetters();
 setUpContactForm();
+setUpAdminLink();
 
 refresh().then(() => {
   openNoticeFromAddress();

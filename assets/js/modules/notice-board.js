@@ -113,18 +113,24 @@ export function drawBoards() {
   }
 }
 
-/** The card with the newest notice, on the large photo of the homepage. */
+/**
+ * The card on the large photo of the homepage: the newest notice, or the one that the office chose.
+ * card_notice() in inc/notices.php follows the same rules.
+ */
 export function drawLatestNotice() {
+  const { card_notice: chosen, card_label: label, card_button: button } = state.site.settings;
   const newestFirst = (a, b) => b.date.localeCompare(a.date) || b.id - a.id;
-  const [notice] = [...state.site.notices].sort(newestFirst);
+  const [newest] = [...state.site.notices].sort(newestFirst);
+  const notice =
+    chosen === 'none' ? null : state.site.notices.find(({ id }) => String(id) === chosen) || newest;
 
   $$('[data-latest]').forEach((card) => {
     card.hidden = !notice;
     if (!notice) return;
     card.replaceChildren(
-      el('small', null, 'Latest notice, ' + longDate(notice.date)),
+      el('small', { lang: langOf(label) }, `${label}, ${longDate(notice.date)}`),
       el('b', { lang: langOf(notice.title) }, notice.title),
-      el('span', null, 'Read notice')
+      el('span', { lang: langOf(button) }, button)
     );
     card.onclick = () => openNotice(notice);
   });

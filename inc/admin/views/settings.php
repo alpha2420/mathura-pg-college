@@ -1,19 +1,22 @@
 <?php
 
-/** Settings: admissions, the urgent line and office hours. */
+/** Admissions, the line at the top of every page, and office hours. */
 
 $settings = $form ?? settings();
 
-// "office_today" is saved as date|reason. A reason from an earlier day no longer counts.
-[$date, $reason] = array_pad(explode('|', $settings['office_today'], 2), 2, '');
-$closed_today = $date === date('Y-m-d') ? $reason : '';
 ?>
-<div class="adm-head"><h1>Settings</h1></div>
+<div class="adm-head">
+  <h1>Admission and office</h1>
+<?php if (chosen_place() !== ''): ?>
+  <a href="?view=<?= h(back_to('')) ?>"><?= back_name('') ?></a>
+<?php endif ?>
+</div>
 
-<form method="post" class="adm-box stack" data-warn>
+<form method="post" class="adm-box adm-form stack" data-warn>
   <?= csrf_field() ?>
+  <?= from_field(chosen_place()) ?>
 
-  <h2>Admissions</h2>
+  <h2 id="admission">Admissions</h2>
   <label class="short">Session
     <input name="session" maxlength="20" value="<?= h($settings['session']) ?>">
   </label>
@@ -27,7 +30,7 @@ $closed_today = $date === date('Y-m-d') ? $reason : '';
   </label>
   <p class="hint">When you clear a box, the website shows that admission as closed and hides its Apply button.</p>
 
-  <h2>Urgent line at the top of every page</h2>
+  <h2 id="urgent">Line at the top of every page</h2>
   <label>Text
     <small>Leave empty to hide the line.</small>
     <textarea name="urgent_text" rows="2" maxlength="300"><?= h($settings['urgent_text']) ?></textarea>
@@ -37,7 +40,7 @@ $closed_today = $date === date('Y-m-d') ? $reason : '';
     <input name="urgent_link" value="<?= h($settings['urgent_link']) ?>">
   </label>
 
-  <h2>College office</h2>
+  <h2 id="office">College office</h2>
   <div class="row3">
     <label>Phone
       <input name="phone" value="<?= h($settings['phone']) ?>">
@@ -51,8 +54,8 @@ $closed_today = $date === date('Y-m-d') ? $reason : '';
   </div>
   <label>Office is closed today because
     <small>For a sudden holiday. It is removed by itself tomorrow.</small>
-    <input name="office_today" maxlength="100" value="<?= h($closed_today) ?>" placeholder="Heavy rain">
+    <input name="office_today" maxlength="100" value="<?= h(closed_today($settings)) ?>" placeholder="Heavy rain">
   </label>
 
-  <div class="actions"><button class="btn btn-main" name="do" value="settings_save">Save settings</button></div>
+  <div class="actions"><button class="btn btn-main" name="do" value="settings_save">Save</button></div>
 </form>

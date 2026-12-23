@@ -19,6 +19,7 @@ require __DIR__ . '/../inc/bootstrap.php';
 require __DIR__ . '/../inc/admin/routes.php';
 require __DIR__ . '/../inc/admin/session.php';
 require __DIR__ . '/../inc/admin/functions.php';
+require __DIR__ . '/../inc/admin/page-sections.php';
 foreach (glob(__DIR__ . '/../inc/admin/actions/*.php') as $file) {
     require $file;
 }
@@ -44,9 +45,9 @@ if (!$has_user) {
 } elseif (!$user) {
     $view = 'login';
 } else {
-    $view = is_string($_GET['view'] ?? null) ? $_GET['view'] : 'notices';
+    $view = is_string($_GET['view'] ?? null) ? $_GET['view'] : 'home';
     if (!may_open($user, $view)) {
-        $view = 'notices';
+        $view = 'home';
     }
 }
 

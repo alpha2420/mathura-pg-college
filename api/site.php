@@ -6,17 +6,10 @@
 
 require __DIR__ . '/../inc/bootstrap.php';
 
-/** Notices on the board today. */
-function published_notices(): array
+/** What visitors may see of a notice. */
+function public_notice(array $notice): array
 {
-    $query = db()->prepare("
-        SELECT * FROM notices
-        WHERE published = 1 AND (hide_after = '' OR hide_after >= ?)
-        ORDER BY pinned DESC, notice_date DESC, id DESC
-    ");
-    $query->execute([date('Y-m-d')]);
-
-    return array_map(fn($notice) => [
+    return [
         'id' => (int) $notice['id'],
         'title' => $notice['title'],
         'body' => $notice['body'],
@@ -27,14 +20,14 @@ function published_notices(): array
         'link' => $notice['link'],
         'pinned' => (bool) $notice['pinned'],
         'posted_at' => (int) $notice['posted_at'],
-    ], $query->fetchAll());
+    ];
 }
 
 try {
     $site = [
         'live' => true,
         'settings' => settings(),
-        'notices' => published_notices(),
+        'notices' => array_map(public_notice(...), published_notices()),
         'photos' => db()->query('SELECT file, caption FROM photos ORDER BY sort, id')->fetchAll(),
     ];
 

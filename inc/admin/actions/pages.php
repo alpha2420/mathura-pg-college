@@ -39,32 +39,34 @@ function save_page(array $user): array
         }
         return show_again('pages', $errors);
     }
-    go("pages&p=$page", $changed ? 'Saved. The website shows it now.' : 'Nothing was changed.');
+    go(back_to("pages&p=$page"), $changed ? 'Saved. The website shows it now.' : 'Nothing was changed.');
 }
 
 function undo_part(array $user): never
 {
     [$page, $part] = part_or_leave();
+    $back = back_to('', place_of($page, 'part', $part['key']));
     if (!undo_content($part['key'], $user['username'])) {
-        go("pages&p=$page", 'There is nothing to undo.', 'bad');
+        go($back, 'There is nothing to undo.', 'bad');
     }
     log_activity($user['username'], 'Undid the last change of ' . $part['label'] . ' (' . PAGES[$page] . ')');
-    go("pages&p=$page", $part['label'] . ': the last change was undone.');
+    go($back, $part['label'] . ': the last change was undone.');
 }
 
 function restore_part(array $user): never
 {
     [$page, $part] = part_or_leave();
+    $back = back_to('', place_of($page, 'part', $part['key']));
     save_content($part['key'], null, $user['username']);
     log_activity($user['username'], 'Put back the original of ' . $part['label'] . ' (' . PAGES[$page] . ')');
-    go("pages&p=$page", $part['label'] . ': the original is back.');
+    go($back, $part['label'] . ': the original is back.');
 }
 
 function page_or_leave(): string
 {
     $page = chosen_page();
     if ($page === '') {
-        go('pages', 'Choose a page first.', 'bad');
+        go('', 'Choose a page first.', 'bad');
     }
     return $page;
 }

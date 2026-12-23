@@ -1,6 +1,6 @@
 <?php
 
-/** Actions for the screens "Settings" and "Contact and links". */
+/** Actions for the settings, the contact details and links, and the notice card of the homepage. */
 
 declare(strict_types=1);
 
@@ -30,7 +30,7 @@ function save_office_settings(array $user): array
 
     save_settings($settings);
     log_activity($user['username'], 'Changed settings');
-    go('settings', 'Settings saved. The website shows them now.');
+    go(back_to('settings'), 'Settings saved. The website shows them now.');
 }
 
 function check_office_settings(array $settings): array
@@ -90,5 +90,19 @@ function save_links(array $user): array
 
     save_settings($links);
     log_activity($user['username'], 'Changed contact details and links');
-    go('links', 'Saved. Every page shows the new details now.');
+    go(back_to('links'), 'Saved. Every page shows the new details now.');
+}
+
+/** The card with a notice, on the large photo of the homepage. */
+function save_notice_card(array $user): never
+{
+    $chosen = post('card_notice', 10);
+    $card = [
+        'card_notice' => $chosen === 'none' || ctype_digit($chosen) ? $chosen : '',
+        'card_label' => clean_line($_POST['card_label'] ?? '', 40) ?: SETTING_DEFAULTS['card_label'],
+        'card_button' => clean_line($_POST['card_button'] ?? '', 40) ?: SETTING_DEFAULTS['card_button'],
+    ];
+    save_settings($card);
+    log_activity($user['username'], 'Changed the notice card of the homepage');
+    go(back_to(''), 'Saved. The homepage shows it now.');
 }

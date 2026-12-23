@@ -1,6 +1,6 @@
 <?php
 
-/** Documents: add or change one. */
+/** Files: add or change one. */
 
 $document = $form;
 if (!$document && isset($_GET['id'])) {
@@ -17,12 +17,13 @@ $is_link = preg_match('~^https?:~i', $document['url']);
 $link = $document['link'] ?? ($is_link ? $document['url'] : '');
 ?>
 <div class="adm-head">
-  <h1><?= $document['id'] ? 'Edit document' : 'Add a document' ?></h1>
-  <a href="?view=documents">Back to documents</a>
+  <h1><?= $document['id'] ? 'Change file' : 'Add a file' ?></h1>
+  <a href="?view=<?= h(back_to('documents')) ?>"><?= back_name('files') ?></a>
 </div>
 
-<form method="post" enctype="multipart/form-data" class="adm-box stack" data-warn>
+<form method="post" enctype="multipart/form-data" class="adm-box adm-form stack" data-warn>
   <?= csrf_field() ?>
+  <?= from_field(chosen_place()) ?>
   <input type="hidden" name="id" value="<?= (int) $document['id'] ?>">
   <input type="hidden" name="MAX_FILE_SIZE" value="<?= MAX_UPLOAD ?>">
 

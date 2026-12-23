@@ -9,7 +9,7 @@ function save_notice(array $user): array
     $id = (int) post('id');
     $old = $id ? one('SELECT * FROM notices WHERE id = ?', [$id]) : false;
     if ($id && !$old) {
-        go('', 'That notice was already deleted.', 'bad');
+        go(back_to('notices'), 'That notice was already deleted.', 'bad');
     }
 
     $notice = [
@@ -65,8 +65,8 @@ function save_notice(array $user): array
     }
 
     log_activity($user['username'], ($id ? 'Changed' : 'Added') . ' notice: ' . $notice['title']);
-    go('', $notice['published']
-        ? 'Published. The notice is on the board now.'
+    go(back_to('notices'), $notice['published']
+        ? 'Published. The notice is on the website now.'
         : 'Saved as a draft. Visitors cannot see it yet.');
 }
 
@@ -97,7 +97,7 @@ function check_notice(array $notice): array
 function pin_notice(): never
 {
     run('UPDATE notices SET pinned = 1 - pinned WHERE id = ?', [(int) post('id')]);
-    go('');
+    go(back_to('notices'), 'Saved. The website shows it now.');
 }
 
 function show_or_hide_notice(array $user): never
@@ -113,7 +113,7 @@ function show_or_hide_notice(array $user): never
     if ($notice) {
         log_activity($user['username'], 'Published or hid notice: ' . $notice['title']);
     }
-    go('');
+    go(back_to('notices'), 'Saved. The website shows it now.');
 }
 
 function delete_notice(array $user): never
@@ -125,5 +125,5 @@ function delete_notice(array $user): never
         remove_upload($notice['file']);
         log_activity($user['username'], 'Deleted notice: ' . $notice['title']);
     }
-    go('', 'Notice deleted.');
+    go(back_to('notices'), 'Notice deleted.');
 }

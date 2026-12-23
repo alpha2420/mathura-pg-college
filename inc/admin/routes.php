@@ -11,13 +11,14 @@ declare(strict_types=1);
 
 /** Screens: /admin/?view=name => [file in views/, role] */
 const VIEWS = [
+    'home' => ['home', 'editor'],
     'notices' => ['notices', 'editor'],
     'edit' => ['notice-form', 'editor'],
     'documents' => ['documents', 'editor'],
     'document' => ['document-form', 'editor'],
     'photos' => ['photos', 'editor'],
     'messages' => ['messages', 'editor'],
-    'pages' => ['pages', 'admin'],
+    'pages' => ['page', 'admin'],
     'seo' => ['seo', 'admin'],
     'links' => ['links', 'admin'],
     'settings' => ['settings', 'admin'],
@@ -26,25 +27,38 @@ const VIEWS = [
     'account' => ['password', 'editor'],
 ];
 
-/** Side menu: group => screens, each with its English and Hindi name. */
+/** Side menu: screen => [name, icon]. "Pages" and "Settings" open a second list below them. */
 const MENU = [
-    'Every day' => [
-        'notices' => ['Notices', 'सूचनाएँ'],
-        'documents' => ['Documents', 'दस्तावेज़'],
-        'photos' => ['Photos', 'फोटो'],
-        'messages' => ['Enquiries', 'पूछताछ'],
-    ],
-    'Website' => [
-        'pages' => ['Page text', 'पेज'],
-        'seo' => ['Meta titles, SEO', 'गूगल'],
-        'links' => ['Contact and links', 'सम्पर्क'],
-        'settings' => ['Settings', 'सेटिंग'],
-    ],
-    'Office' => [
-        'accounts' => ['Accounts', 'खाते'],
-        'history' => ['History, backup', 'इतिहास'],
-        'account' => ['Password', 'पासवर्ड'],
-    ],
+    'home' => ['Start', 'home'],
+    'notices' => ['Notices', 'form'],
+    'documents' => ['Files', 'document'],
+    'photos' => ['Photos', 'photo'],
+    'messages' => ['Enquiries', 'message'],
+    'pages' => ['Pages', 'page'],
+    'settings' => ['Settings', 'settings'],
+];
+
+const SETTINGS_MENU = [
+    'settings' => 'Admission and office',
+    'links' => 'Contact and links',
+    'seo' => 'Google titles',
+    'accounts' => 'Accounts',
+    'history' => 'History and backup',
+    'account' => 'My password',
+];
+
+/** Hindi names of the pages in PAGES. */
+const PAGES_HINDI = [
+    'index' => 'मुख्य पेज',
+    'about' => 'हमारे बारे में',
+    'administration' => 'प्रशासन',
+    'academics' => 'पढ़ाई',
+    'student-corner' => 'छात्र',
+    'others' => 'अन्य',
+    'contact' => 'सम्पर्क',
+    'notices' => 'सूचना पट्ट',
+    'admit26' => 'प्रवेश पत्र',
+    'tandc' => 'नियम',
 ];
 
 /** Form buttons: value of the "do" button => [function in actions/, role] */
@@ -56,7 +70,8 @@ const ACTIONS = [
     'notice_delete' => ['delete_notice', 'editor'],
     // documents.php
     'doc_save' => ['save_document', 'editor'],
-    'doc_first' => ['move_document_first', 'editor'],
+    'doc_up' => ['move_document', 'editor'],
+    'doc_down' => ['move_document', 'editor'],
     'doc_show' => ['show_or_hide_document', 'editor'],
     'doc_delete' => ['delete_document', 'editor'],
     // photos.php
@@ -76,6 +91,7 @@ const ACTIONS = [
     // settings.php
     'settings_save' => ['save_office_settings', 'admin'],
     'links_save' => ['save_links', 'admin'],
+    'card_save' => ['save_notice_card', 'admin'],
     // accounts.php
     'password' => ['change_password', 'editor'],
     'logout' => ['sign_out', 'editor'],

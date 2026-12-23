@@ -15,7 +15,8 @@ function setUpTable(grid) {
         field.name = field.name.replace(/\[\d+\](\[\d+\])$/, `[${i}]$1`);
       });
     });
-    grid.dispatchEvent(new Event('input', { bubbles: true }));
+    // The hidden field above the table belongs to the form, also when no row is left.
+    grid.previousElementSibling.dispatchEvent(new Event('input', { bubbles: true }));
   };
 
   const addButtons = (row) => {

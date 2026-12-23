@@ -11,7 +11,8 @@ function handle_post(?array $user, bool $has_user, string $view): array
 {
     // When a file is larger than the server allows, PHP drops the whole form.
     if (!$_POST && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
-        go($view, 'That file is too big for this server. Choose a smaller one.', 'bad');
+        $page = $view === 'pages' ? '&p=' . chosen_page() : '';
+        go($view . $page, 'That file is too big for this server. Choose a smaller one.', 'bad');
     }
     if (!hash_equals($_SESSION['csrf'], post('csrf'))) {
         go('', 'This page was open for too long. Try again.', 'bad');
@@ -72,6 +73,51 @@ function chosen_page(): string
 {
     $page = $_POST['p'] ?? $_GET['p'] ?? '';
     return is_string($page) && isset(PAGES[$page]) ? $page : '';
+}
+
+/** Where someone came from, as "page:section", or ''. Notices and files can be changed from a page. */
+function chosen_place(): string
+{
+    $place = $_POST['from'] ?? $_GET['from'] ?? '';
+    $found = is_string($place) && preg_match('/^([a-z0-9-]+):\d{1,2}$/', $place, $match);
+    return $found && isset(PAGES[$match[1]]) ? $place : '';
+}
+
+/** Address of the screen to go back to: the section of a page, or else $view. */
+function back_to(string $view, ?string $place = null): string
+{
+    $place ??= chosen_place();
+    if ($place === '') {
+        return $view;
+    }
+    [$page, $section] = explode(':', $place);
+    return "pages&p=$page&s=$section#s-$section";
+}
+
+/** Text of the link to that screen. */
+function back_name(string $otherwise): string
+{
+    $place = chosen_place();
+    return 'Back to ' . ($place === '' ? $otherwise : PAGES[strtok($place, ':')]);
+}
+
+/** Hidden field that remembers the place. */
+function from_field(string $place): string
+{
+    return $place === '' ? '' : '<input type="hidden" name="from" value="' . h($place) . '">';
+}
+
+function office_hours(array $settings): string
+{
+    $time = fn($key) => date('g:i a', strtotime($settings[$key]));
+    return $time('office_open') . ' to ' . $time('office_close');
+}
+
+/** Why the office is closed today, or ''. "office_today" is saved as date|reason and only counts on that date. */
+function closed_today(array $settings): string
+{
+    [$date, $reason] = array_pad(explode('|', $settings['office_today'], 2), 2, '');
+    return $date === date('Y-m-d') ? $reason : '';
 }
 
 function nice_date(string $date): string

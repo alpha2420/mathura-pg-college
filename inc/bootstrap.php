@@ -18,5 +18,6 @@ require_once __DIR__ . '/uploads.php';
 require_once __DIR__ . '/html-cleaner.php';
 require_once __DIR__ . '/page-parts.php';
 require_once __DIR__ . '/documents.php';
+require_once __DIR__ . '/notices.php';
 require_once __DIR__ . '/seo.php';
 require_once __DIR__ . '/render-page.php';

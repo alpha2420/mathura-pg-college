@@ -9,7 +9,10 @@
   "phone": "(05491) 226141",
   "office_open": "10:30",
   "office_close": "13:30",
-  "office_today": ""
+  "office_today": "",
+  "card_notice": "",
+  "card_label": "Latest notice",
+  "card_button": "Read notice"
  },
  "notices": [
   {

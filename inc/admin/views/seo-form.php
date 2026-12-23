@@ -8,8 +8,8 @@ $seo = ($form ?? []) + seo($page);
 $address = SITE_URL . ($page === 'index' ? '' : "$page.html");
 ?>
 <div class="adm-head">
-  <h1>Meta title: <?= PAGES[$page] ?></h1>
-  <a href="?view=seo">All pages</a>
+  <h1>Google title: <?= PAGES[$page] ?></h1>
+  <a href="?view=pages&amp;p=<?= $page ?>">Back to <?= PAGES[$page] ?></a>
 </div>
 
 <div class="edit-grid">
@@ -18,13 +18,13 @@ $address = SITE_URL . ($page === 'index' ? '' : "$page.html");
     <input type="hidden" name="p" value="<?= $page ?>">
     <input type="hidden" name="MAX_FILE_SIZE" value="<?= MAX_UPLOAD ?>">
 
-    <label>Meta title
+    <label>Title in Google
       <small>Say what the page is, then the college name. Best between 30 and 60 letters.</small>
       <input name="title" maxlength="200" value="<?= h($seo['title']) ?>" placeholder="<?= h($original['title']) ?>">
     </label>
     <p class="count-line" data-count="title" data-low="25" data-high="65"></p>
 
-    <label>Meta description
+    <label>Text below the title
       <small>One or two sentences on what the visitor finds here. Best between 70 and 160 letters.</small>
       <textarea name="description" rows="4" maxlength="500" placeholder="<?= h($original['description']) ?>"><?= h($seo['description']) ?></textarea>
     </label>

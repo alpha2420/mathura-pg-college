@@ -120,6 +120,14 @@
   .papers > li {
     grid-column: span 6;
   }
+  .tasks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+  .tasks a:nth-child(-n + 2) {
+    grid-row: auto;
+    min-height: 230px;
+  }
   .leaders {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -158,9 +166,6 @@
   .split,
   .foot-in {
     grid-template-columns: 1fr;
-  }
-  .tasks {
-    grid-template-columns: 1fr 1fr;
   }
   .four {
     grid-template-columns: 1fr 1fr;
@@ -227,10 +232,45 @@
     max-width: none;
     flex-basis: 100%;
   }
-  .tasks,
   .row2,
   .adm-main .row2 {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .tasks {
+    gap: 0.7rem;
+  }
+  .tasks a:nth-child(-n + 2) {
+    min-height: 200px;
+    padding: 1.1rem;
+    font-size: 1rem;
+  }
+  .tasks a:nth-child(-n + 2)::before {
+    width: 44px;
+    height: 44px;
+  }
+  .tasks a:nth-child(-n + 2)::after {
+    top: 1.35rem;
+    right: 1.1rem;
+    width: 22px;
+    height: 22px;
+  }
+  .tasks a:nth-child(-n + 2) b {
+    margin-top: 1rem;
+    font-size: 1.3rem;
+  }
+  .tasks a:nth-child(n + 3) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 0.9rem 1.1rem;
+  }
+  .tasks a:nth-child(n + 3)::before {
+    grid-row: span 2;
+    align-self: center;
+    width: 30px;
+    height: 30px;
+    margin: 0;
   }
   .leader,
   .letter {
@@ -252,6 +292,11 @@
   }
   .btn-row .btn {
     flex: 1 1 100%;
+  }
+  .foot .foot-admin {
+    justify-content: center;
+    width: 100%;
+    margin: 0.6rem 0 0;
   }
   .gallery span {
     font-size: 0.85rem;
